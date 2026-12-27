@@ -1,8 +1,8 @@
-# Étape 6 : les libellés sans doublon
+# Étape 7 : le bilan
 
-On veut la liste des libellés, chacun une seule fois.
+On veut afficher tous les résultats des étapes précédentes.
 
-**Fichier à corriger :** `functions/labels.js`
+**Fichier à corriger :** `index.js`
 
 ## Lancer le programme
 
@@ -15,27 +15,27 @@ Le programme se relance à chaque enregistrement. `Ctrl` + `C` pour l'arrêter.
 ## Ce qui s'affiche
 
 ```txt
-===== Étape 6 : les libellés sans doublon =====
-Nombre de libellés : 7
-Durée pour 20 000 opérations: 273.425ms
+
+
+ReferenceError: Cannot access 'printReport' before initialization
 ```
 
 ## Ce qu'on veut obtenir
 
 ```txt
-===== Étape 6 : les libellés sans doublon =====
-Nombre de libellés : 7
-Durée pour 20 000 opérations: 3.366ms
+===== Le bilan du compte =====
+Solde du compte : 1022 €
+Plus petite dépense : -6 €
+Opérations par catégorie : { revenus: 2, logement: 1, courses: 3, loisirs: 2 }
+Libellés sans doublon : Salaire, Loyer, Carrefour, Netflix, Remboursement Sam, Cinéma, Boulangerie
 ```
-
-Les durées changent d'un ordinateur à l'autre : regardez l'écart, pas les chiffres exacts.
 
 ## À vous de chercher
 
-Le nombre de libellés est juste, mais le calcul est lent sur 20 000 opérations. Que fait `includes` à chaque tour de boucle ? Comment éviter ce travail ?
+La fonction `printReport` existe bien dans le fichier. Pourquoi le programme dit-il qu'on ne peut pas encore l'utiliser ?
 
 ## Vérifier et continuer
 
-Comparez avec la [correction de l'étape 6](https://github.com/ymtech-labs/javascript-bank-statement-labs#étape-6).
+Comparez avec la [correction de l'étape 7](https://github.com/ymtech-labs/javascript-bank-statement-labs#étape-7).
 
-Passez ensuite à l'étape suivante : `git switch step-7-report`. Si Git refuse à cause de vos modifications, tapez `git restore .` pour les annuler, ou faites un commit pour les garder.
+C'était la dernière étape. Revenez sur la branche principale : `git switch master`. Si Git refuse à cause de vos modifications, tapez `git restore .` pour les annuler, ou faites un commit pour les garder.

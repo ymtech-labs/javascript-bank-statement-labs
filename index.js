@@ -1,15 +1,23 @@
 // index.js
 
 import { transactions } from './data/transactions.js';
+import { getBalance } from './functions/balance.js';
+import { countByCategory } from './functions/categories.js';
+import { getSmallestExpense } from './functions/expenses.js';
 import { getLabels } from './functions/labels.js';
 import { RESET, TITLE, VALUE } from './utils/colors.js';
 
-console.log(`\n${TITLE}===== Étape 6 : les libellés sans doublon =====${RESET}`);
+printReport(transactions);
 
-console.log(`Nombre de libellés : ${VALUE}${getLabels(transactions).length}${RESET}`);
-
-const many = Array.from({ length: 20000 }, (_, i) => ({ label: `Achat ${i}` }));
-
-console.time('Durée pour 20 000 opérations');
-getLabels(many);
-console.timeEnd('Durée pour 20 000 opérations');
+/**
+ * Affiche le bilan du compte dans le terminal.
+ *
+ * @param {Object[]} transactions - Les opérations du relevé
+ */
+const printReport = (transactions) => {
+  console.log(`\n${TITLE}===== Le bilan du compte =====${RESET}`);
+  console.log(`Solde du compte : ${VALUE}${getBalance(transactions)} €${RESET}`);
+  console.log(`Plus petite dépense : ${VALUE}${getSmallestExpense(transactions)} €${RESET}`);
+  console.log('Opérations par catégorie :', countByCategory(transactions));
+  console.log(`Libellés sans doublon : ${VALUE}${getLabels(transactions).join(', ')}${RESET}`);
+};
