@@ -1,10 +1,9 @@
 // index.js
 
 import { transactions } from './data/transactions.js';
-import { getSmallestExpense } from './functions/expenses.js';
-import { RESET, TITLE, VALUE } from './utils/colors.js';
+import { countByCategory } from './functions/categories.js';
+import { RESET, TITLE } from './utils/colors.js';
 
-console.log(`\n${TITLE}===== Étape 3 : la plus petite dépense =====${RESET}`);
+console.log(`\n${TITLE}===== Étape 4 : compter par catégorie =====${RESET}`);
 
-console.log(`Plus petite dépense trouvée : ${VALUE}${getSmallestExpense(transactions)} €${RESET}`);
-console.log(`Avec un relevé vide : ${VALUE}${getSmallestExpense([])}${RESET}`);
+console.log('Opérations par catégorie :', countByCategory(transactions));

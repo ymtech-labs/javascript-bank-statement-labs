@@ -1,8 +1,8 @@
-# Étape 3 : la plus petite dépense
+# Étape 4 : compter par catégorie
 
-Les dépenses sont des nombres négatifs. La plus petite est donc la plus proche de zéro.
+On veut savoir combien il y a d'opérations dans chaque catégorie.
 
-**Fichier à corriger :** `functions/expenses.js`
+**Fichier à corriger :** `functions/categories.js`
 
 ## Lancer le programme
 
@@ -15,25 +15,23 @@ Le programme se relance à chaque enregistrement. `Ctrl` + `C` pour l'arrêter.
 ## Ce qui s'affiche
 
 ```txt
-===== Étape 3 : la plus petite dépense =====
-Plus petite dépense trouvée : 0 €
-Avec un relevé vide : 0
+===== Étape 4 : compter par catégorie =====
+Opérations par catégorie : { category: 8 }
 ```
 
 ## Ce qu'on veut obtenir
 
 ```txt
-===== Étape 3 : la plus petite dépense =====
-Plus petite dépense trouvée : -6 €
-Avec un relevé vide : null
+===== Étape 4 : compter par catégorie =====
+Opérations par catégorie : { revenus: 2, logement: 1, courses: 3, loisirs: 2 }
 ```
 
 ## À vous de chercher
 
-Cherchez vous-même la plus petite dépense dans `data/transactions.js`. Pourquoi le programme affiche-t-il `0`, qui n'est même pas dans le relevé ? Et que faut-il renvoyer quand le relevé est vide ?
+Pourquoi n'y a-t-il qu'une seule clé dans l'objet, et pourquoi s'appelle-t-elle `category` ?
 
 ## Vérifier et continuer
 
-Comparez avec la [correction de l'étape 3](https://github.com/ymtech-labs/javascript-bank-statement-labs#étape-3).
+Comparez avec la [correction de l'étape 4](https://github.com/ymtech-labs/javascript-bank-statement-labs#étape-4).
 
-Passez ensuite à l'étape suivante : `git switch step-4-categories`. Si Git refuse à cause de vos modifications, tapez `git restore .` pour les annuler, ou faites un commit pour les garder.
+Passez ensuite à l'étape suivante : `git switch step-5-sort`. Si Git refuse à cause de vos modifications, tapez `git restore .` pour les annuler, ou faites un commit pour les garder.
