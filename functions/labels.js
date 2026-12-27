@@ -6,9 +6,9 @@
  * @returns {string[]} Les libellés
  */
 export const getLabels = (transactions) => {
-  const labels = [];
+  const seen = new Set();
   for (const transaction of transactions) {
-    if (!labels.includes(transaction.label)) labels.push(transaction.label);
+    seen.add(transaction.label);
   }
-  return labels;
+  return [...seen];
 };
