@@ -12,11 +12,13 @@ const getExpenses = (transactions) =>
  * Cherche la plus petite dépense, donc la plus proche de zéro.
  *
  * @param {Object[]} transactions - Les opérations du relevé
- * @returns {number} Le montant trouvé, en euros
+ * @returns {number | null} Le montant trouvé, ou null s'il n'y a aucune dépense
  */
 export const getSmallestExpense = (transactions) => {
   const expenses = getExpenses(transactions);
-  let max = 0;
+  if (expenses.length === 0) return null;
+
+  let max = expenses[0].amount;
   for (const expense of expenses) {
     if (expense.amount > max) max = expense.amount;
   }
