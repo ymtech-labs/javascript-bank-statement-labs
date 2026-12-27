@@ -1,8 +1,8 @@
-# Étape 5 : trier le relevé
+# Étape 6 : les libellés sans doublon
 
-On veut les plus grosses dépenses en premier, sans changer l'ordre du relevé d'origine.
+On veut la liste des libellés, chacun une seule fois.
 
-**Fichier à corriger :** `functions/sort.js`
+**Fichier à corriger :** `functions/labels.js`
 
 ## Lancer le programme
 
@@ -15,25 +15,27 @@ Le programme se relance à chaque enregistrement. `Ctrl` + `C` pour l'arrêter.
 ## Ce qui s'affiche
 
 ```txt
-===== Étape 5 : trier le relevé =====
-Première ligne du relevé trié : Loyer
-Première ligne du relevé d'origine : Loyer
+===== Étape 6 : les libellés sans doublon =====
+Nombre de libellés : 7
+Durée pour 20 000 opérations: 273.425ms
 ```
 
 ## Ce qu'on veut obtenir
 
 ```txt
-===== Étape 5 : trier le relevé =====
-Première ligne du relevé trié : Loyer
-Première ligne du relevé d'origine : Salaire
+===== Étape 6 : les libellés sans doublon =====
+Nombre de libellés : 7
+Durée pour 20 000 opérations: 3.366ms
 ```
+
+Les durées changent d'un ordinateur à l'autre : regardez l'écart, pas les chiffres exacts.
 
 ## À vous de chercher
 
-Le relevé d'origine commence par Salaire dans `data/transactions.js`. Pourquoi commence-t-il maintenant par Loyer ?
+Le nombre de libellés est juste, mais le calcul est lent sur 20 000 opérations. Que fait `includes` à chaque tour de boucle ? Comment éviter ce travail ?
 
 ## Vérifier et continuer
 
-Comparez avec la [correction de l'étape 5](https://github.com/ymtech-labs/javascript-bank-statement-labs#étape-5).
+Comparez avec la [correction de l'étape 6](https://github.com/ymtech-labs/javascript-bank-statement-labs#étape-6).
 
-Passez ensuite à l'étape suivante : `git switch step-6-labels`. Si Git refuse à cause de vos modifications, tapez `git restore .` pour les annuler, ou faites un commit pour les garder.
+Passez ensuite à l'étape suivante : `git switch step-7-report`. Si Git refuse à cause de vos modifications, tapez `git restore .` pour les annuler, ou faites un commit pour les garder.
