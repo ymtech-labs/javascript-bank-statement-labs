@@ -23,6 +23,7 @@ Le README change avec la branche : ouvrez-le dans VS Code, il explique l'étape.
 | 5 | `step-5-sort` | `functions/sort.js` | Trier un tableau |
 | 6 | `step-6-labels` | `functions/labels.js` | Doublons, complexité |
 | 7 | `step-7-report` | `index.js` | Ordre d'exécution |
+| 8 | `step-8-chalk` | `package.json` | Installer un package |
 
 Les étapes précédentes sont déjà corrigées dans chaque branche. Vous pouvez donc commencer par celle que vous voulez.
 
@@ -48,7 +49,7 @@ git commit -m "fix: correct step 1" # garde votre travail sur cette branche
 
 ## Lancer le projet corrigé
 
-Placez-vous sur la branche `main`. Il faut Node.js 22 ou plus récent (`node -v` pour vérifier). Il n'y a rien à installer.
+Placez-vous sur la branche `main`. Il faut Node.js 22 ou plus récent (`node -v` pour vérifier). Il n'y a rien à installer, sauf à l'étape 8.
 
 ```bash
 npm start
@@ -278,6 +279,38 @@ Le programme s'arrête : `Cannot access 'printReport' before initialization`. La
 <summary>Voir la correction</summary>
 
 JavaScript exécute le fichier de haut en bas, et un `const` n'est utilisable qu'**après** sa ligne. Il faut appeler la fonction après l'avoir déclarée, donc tout en bas du fichier.
+
+</details>
+
+### Étape 8
+
+**Un premier package**, dans `package.json`
+
+```js
+import chalk from 'chalk';
+```
+
+Le programme s'arrête : `Cannot find package 'chalk'`. Pourtant, le code est juste. Pourquoi ?
+
+<details>
+<summary>Voir la correction</summary>
+
+`chalk` n'est pas un fichier du projet : c'est un **package**, un outil publié sur npm. Son nom s'écrit sans `./` ni `.js`, et Node le cherche dans le dossier `node_modules`. Il faut donc l'installer.
+
+```bash
+npm install chalk
+npm run dev
+```
+
+Regardez ce qui a changé :
+
+- `package.json` contient maintenant `dependencies`, avec `chalk` et sa version.
+- `package-lock.json` garde les versions exactes. On l'ajoute au commit.
+- `node_modules` contient le code téléchargé. On ne le modifie pas et on ne l'ajoute pas au commit : il est dans `.gitignore`, et `npm install` le recrée.
+
+`utils/colors.js` ne sert plus : vous pouvez supprimer le dossier `utils`.
+
+La branche `main` garde la version sans package, pour se lancer sans installation.
 
 </details>
 
