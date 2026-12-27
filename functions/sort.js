@@ -3,7 +3,7 @@
  * Trie les opérations, de la plus grosse dépense au plus gros revenu.
  *
  * @param {Object[]} transactions - Les opérations du relevé
- * @returns {Object[]} Les opérations triées
+ * @returns {Object[]} Une copie triée : le relevé d'origine ne change pas
  */
 export const sortByAmount = (transactions) =>
-  transactions.sort((a, b) => a.amount - b.amount);
+  transactions.toSorted((a, b) => a.amount - b.amount);
