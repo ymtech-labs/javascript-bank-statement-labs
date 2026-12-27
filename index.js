@@ -7,8 +7,6 @@ import { getSmallestExpense } from './functions/expenses.js';
 import { getLabels } from './functions/labels.js';
 import { RESET, TITLE, VALUE } from './utils/colors.js';
 
-printReport(transactions);
-
 /**
  * Affiche le bilan du compte dans le terminal.
  *
@@ -21,3 +19,5 @@ const printReport = (transactions) => {
   console.log('Opérations par catégorie :', countByCategory(transactions));
   console.log(`Libellés sans doublon : ${VALUE}${getLabels(transactions).join(', ')}${RESET}`);
 };
+
+printReport(transactions);
