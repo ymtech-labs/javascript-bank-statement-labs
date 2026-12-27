@@ -2,7 +2,7 @@
 
 Ce petit projet part d'une liste d'opérations bancaires et calcule un bilan dans le terminal. Il sert à revoir les fonctions, les boucles, les tableaux, les objets et les modules.
 
-La branche `master` contient le **projet corrigé**. Chaque étape a sa propre branche, avec **une erreur à trouver**.
+La branche `main` contient le **projet corrigé**. Chaque étape a sa propre branche, avec **une erreur à trouver**.
 
 ## Commencer
 
@@ -48,7 +48,7 @@ git commit -m "fix: correct step 1" # garde votre travail sur cette branche
 
 ## Lancer le projet corrigé
 
-Placez-vous sur la branche `master`. Il faut Node.js 22 ou plus récent (`node -v` pour vérifier). Il n'y a rien à installer.
+Placez-vous sur la branche `main`. Il faut Node.js 22 ou plus récent (`node -v` pour vérifier). Il n'y a rien à installer.
 
 ```bash
 npm start
