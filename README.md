@@ -38,4 +38,4 @@ La fonction `printReport` existe bien dans le fichier. Pourquoi le programme dit
 
 Comparez avec la [correction de l'étape 7](https://github.com/ymtech-labs/javascript-bank-statement-labs#étape-7).
 
-C'était la dernière étape. Revenez sur la branche principale : `git switch main`. Si Git refuse à cause de vos modifications, tapez `git restore .` pour les annuler, ou faites un commit pour les garder.
+Passez ensuite à l'étape suivante : `git switch step-8-chalk`. Si Git refuse à cause de vos modifications, tapez `git restore .` pour les annuler, ou faites un commit pour les garder.
