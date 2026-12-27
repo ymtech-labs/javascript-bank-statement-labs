@@ -50,4 +50,10 @@ Quand le programme marche, tapez `git status` : qu'est-ce qui a changé dans le 
 
 Comparez avec la [correction de l'étape 8](https://github.com/ymtech-labs/javascript-bank-statement-labs#étape-8).
 
-C'était la dernière étape. Revenez sur la branche principale : `git switch main`. Si Git refuse à cause de vos modifications, tapez `git restore .` pour les annuler, ou faites un commit pour les garder.
+C'était la dernière étape. Gardez votre travail avec un commit, puis revenez sur la branche principale, qui contient le projet final :
+
+```bash
+git add .
+git commit -m "build: install chalk"
+git switch main
+```
