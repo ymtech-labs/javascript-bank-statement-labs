@@ -49,18 +49,29 @@ git commit -m "fix: correct step 1" # garde votre travail sur cette branche
 
 ## Lancer le projet corrigé
 
-Placez-vous sur la branche `main`. Il faut Node.js 22 ou plus récent (`node -v` pour vérifier). Il n'y a rien à installer, sauf à l'étape 8.
+Placez-vous sur la branche `main`. Il faut Node.js 22 ou plus récent (`node -v` pour vérifier). La version corrigée utilise le package `chalk` : installez-le avant de lancer le projet.
 
 ```bash
+npm install
 npm start
 ```
 
-Vous pouvez aussi utiliser `pnpm start`. Avec `npm run dev`, le programme se relance à chaque enregistrement.
+Pour les étapes 1 à 7, il n'y a rien à installer. Avec `npm run dev`, le programme se relance à chaque enregistrement.
 
-Résultat attendu :
+Résultat attendu, avec les dépenses en rouge et les revenus en vert :
 
 ```txt
-===== Le bilan du compte =====
+===== Le relevé =====
+Salaire : 1800 €
+Loyer : -650 €
+Carrefour : -82 €
+Netflix : -14 €
+Carrefour : -45 €
+Remboursement Sam : 30 €
+Cinéma : -11 €
+Boulangerie : -6 €
+
+===== Le bilan =====
 Solde du compte : 1022 €
 Plus petite dépense : -6 €
 Opérations par catégorie : { revenus: 2, logement: 1, courses: 3, loisirs: 2 }
@@ -71,16 +82,18 @@ Libellés sans doublon : Salaire, Loyer, Carrefour, Netflix, Remboursement Sam, 
 
 | Fichier | Son rôle |
 | --- | --- |
-| `package.json` | La carte d'identité du projet : son nom, ses commandes, et `"type": "module"` pour utiliser `import` et `export` |
+| `package.json` | La carte d'identité du projet : son nom, ses commandes, et `"type": "module"` pour utiliser `import` et `export`. `dependencies` liste les packages installés |
+| `package-lock.json` | Les versions exactes des packages installés. On ne le modifie pas à la main |
 | `index.js` | Le point de départ. C'est le seul fichier qui affiche |
 | `data/transactions.js` | Le relevé : un tableau d'objets, une ligne par opération. Un montant négatif est une dépense |
-| `utils/colors.js` | Les codes qui mettent le texte du terminal en couleur |
 | `functions/balance.js` | Calcule le solde |
 | `functions/search.js` | Cherche une opération, ou filtre par catégorie |
 | `functions/expenses.js` | Trouve la plus petite dépense |
 | `functions/categories.js` | Compte les opérations de chaque catégorie |
 | `functions/sort.js` | Trie les opérations par montant |
 | `functions/labels.js` | Liste les libellés sans doublon |
+
+Les branches des étapes ont aussi `utils/colors.js`, des codes qui mettent le terminal en couleur. L'étape 8 les remplace par `chalk`.
 
 Chaque fichier de `functions` **renvoie** un résultat, et `index.js` l'**affiche**. `search.js` et `sort.js` ne servent pas dans le bilan : vous pouvez les essayer avec les exemples plus bas.
 
@@ -310,7 +323,7 @@ Regardez ce qui a changé :
 
 `utils/colors.js` ne sert plus : vous pouvez supprimer le dossier `utils`.
 
-La branche `main` garde la version sans package, pour se lancer sans installation.
+La branche `main` contient cette version finale.
 
 </details>
 

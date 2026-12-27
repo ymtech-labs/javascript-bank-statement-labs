@@ -1,11 +1,32 @@
 // index.js
 
+import chalk from 'chalk';
 import { transactions } from './data/transactions.js';
 import { getBalance } from './functions/balance.js';
 import { countByCategory } from './functions/categories.js';
 import { getSmallestExpense } from './functions/expenses.js';
 import { getLabels } from './functions/labels.js';
-import { RESET, TITLE, VALUE } from './utils/colors.js';
+
+/**
+ * Met un montant en couleur : rouge pour une dépense, vert pour un revenu.
+ *
+ * @param {number} amount - Le montant, en euros
+ * @returns {string} Le montant prêt à afficher
+ */
+const formatAmount = (amount) =>
+  amount < 0 ? chalk.red(`${amount} €`) : chalk.green(`${amount} €`);
+
+/**
+ * Affiche chaque opération avec son montant en couleur.
+ *
+ * @param {Object[]} transactions - Les opérations du relevé
+ */
+const printTransactions = (transactions) => {
+  console.log(chalk.cyan.bold('\n===== Le relevé ====='));
+  for (const transaction of transactions) {
+    console.log(`${transaction.label} : ${formatAmount(transaction.amount)}`);
+  }
+};
 
 /**
  * Affiche le bilan du compte dans le terminal.
@@ -13,11 +34,12 @@ import { RESET, TITLE, VALUE } from './utils/colors.js';
  * @param {Object[]} transactions - Les opérations du relevé
  */
 const printReport = (transactions) => {
-  console.log(`\n${TITLE}===== Le bilan du compte =====${RESET}`);
-  console.log(`Solde du compte : ${VALUE}${getBalance(transactions)} €${RESET}`);
-  console.log(`Plus petite dépense : ${VALUE}${getSmallestExpense(transactions)} €${RESET}`);
+  console.log(chalk.cyan.bold('\n===== Le bilan ====='));
+  console.log(`Solde du compte : ${formatAmount(getBalance(transactions))}`);
+  console.log(`Plus petite dépense : ${formatAmount(getSmallestExpense(transactions))}`);
   console.log('Opérations par catégorie :', countByCategory(transactions));
-  console.log(`Libellés sans doublon : ${VALUE}${getLabels(transactions).join(', ')}${RESET}`);
+  console.log(`Libellés sans doublon : ${getLabels(transactions).join(', ')}`);
 };
 
+printTransactions(transactions);
 printReport(transactions);
