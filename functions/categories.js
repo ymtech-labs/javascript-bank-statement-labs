@@ -13,3 +13,18 @@ export const countByCategory = (transactions) => {
   }
   return counts;
 };
+
+/**
+ * Additionne les montants de chaque catégorie.
+ *
+ * @param {Object[]} transactions - Les opérations du relevé
+ * @returns {Object} Un total par catégorie, par exemple { courses: -133 }
+ */
+export const sumByCategory = (transactions) => {
+  const totals = {};
+  for (const transaction of transactions) {
+    const category = transaction.category;
+    totals[category] = (totals[category] ?? 0) + transaction.amount;
+  }
+  return totals;
+};
