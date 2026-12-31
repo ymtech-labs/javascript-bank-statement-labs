@@ -17,6 +17,15 @@ const formatAmount = (amount) =>
   amount < 0 ? chalk.red(`${amount} €`) : chalk.green(`${amount} €`);
 
 /**
+ * Donne l'état du compte, en couleur.
+ *
+ * @param {number} balance - Le solde, en euros
+ * @returns {string} L'état prêt à afficher
+ */
+const formatStatus = (balance) =>
+  balance < 0 ? chalk.red.bold('à découvert') : chalk.green('créditeur');
+
+/**
  * Affiche chaque opération avec son montant en couleur.
  *
  * @param {Object[]} transactions - Les opérations du relevé
@@ -36,6 +45,7 @@ const printTransactions = (transactions) => {
 const printReport = (transactions) => {
   console.log(chalk.cyan.bold('\n===== Le bilan ====='));
   console.log(`Solde du compte : ${formatAmount(getBalance(transactions))}`);
+  console.log(`État du compte : ${formatStatus(getBalance(transactions))}`);
   console.log(`Plus petite dépense : ${formatAmount(getSmallestExpense(transactions))}`);
   console.log('Opérations par catégorie :', countByCategory(transactions));
   console.log(`Libellés sans doublon : ${getLabels(transactions).join(', ')}`);
