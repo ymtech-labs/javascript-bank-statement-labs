@@ -31,3 +31,15 @@ export const getAmountLabel = (transactions, label) => {
   if (transaction === undefined) return 'Opération introuvable';
   return `${transaction.label} : ${transaction.amount} €`;
 };
+
+/**
+ * Cherche les opérations dont le libellé contient un texte.
+ *
+ * @param {Object[]} transactions - Les opérations du relevé
+ * @param {string} text - Le texte recherché, en majuscules ou en minuscules
+ * @returns {Object[]} Un nouveau tableau, vide si rien ne correspond
+ */
+export const searchByText = (transactions, text) => {
+  const search = text.toLowerCase();
+  return transactions.filter((transaction) => transaction.label.toLowerCase().includes(search));
+};
